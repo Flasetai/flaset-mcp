@@ -26,7 +26,19 @@ const stamp = (s: string) => {
     return (h >>> 0).toString(36);
 };
 const copy = (id: string, what: string, main = false) => `<button class="btn ${main ? 'btn-primary' : 'btn-line'} btn-sm" type="button" data-copy="${id}" aria-label="Copy ${what}"><span class="btn-text" data-copy-label>Copy</span>${main ? '<span class="btn-on"></span>' : ''}</button>`;
-const block = (id: string, what: string, code: string) => `<div class="code"><pre><code id="${id}">${code}</code></pre>${copy(id, what)}</div>`;
+const way = (o: {
+    name: string;
+    sub?: string;
+    code?: [
+        string,
+        string,
+        string
+    ];
+    text?: string;
+}) => `<div class="way">
+<div class="way-head"><h3>${o.name}${o.sub ? ` <span>${o.sub}</span>` : ''}</h3>${o.code ? copy(o.code[0], o.code[1]) : ''}</div>
+${o.code ? `<pre><code id="${o.code[0]}">${o.code[2]}</code></pre>` : `<p>${o.text}</p>`}
+</div>`;
 export function landingHtml(o: {
     mcpUrl: string;
     pageUrl: string;
@@ -69,30 +81,21 @@ ${SITE_HEADER}
 <section class="sec" aria-labelledby="add">
 <h2 id="add">Add it</h2>
 <div class="sec-body">
-<div class="url"><code id="c-url">${url}</code>${copy('c-url', 'the server URL', true)}</div>
-<p class="hint">Streamable HTTP, no sign-in.</p>
+<div class="url"><code id="c-url">${url}</code><p class="hint">Streamable HTTP, no sign-in.</p>${copy('c-url', 'the server URL', true)}</div>
 <div class="ways">
-<div class="way">
-<h3>Claude Code</h3>
-${block('c-claude-code', 'the Claude Code command', `claude mcp add --transport http flaset ${url}`)}
-</div>
-<div class="way">
-<h3>Claude <span>claude.ai and Desktop</span></h3>
-<p>Settings → Connectors → Add custom connector, then paste the server URL.</p>
-</div>
-<div class="way">
-<h3>ChatGPT</h3>
-<p>Settings → Connectors → Advanced → Developer mode, then create a connector with the server URL.</p>
-</div>
-<div class="way">
-<h3>Cursor <span><code>~/.cursor/mcp.json</code></span></h3>
-${block('c-cursor', 'the Cursor config', `{
+<div class="ways-col">
+${way({ name: 'Claude Code', code: ['c-claude-code', 'the Claude Code command', `claude mcp add --transport http flaset ${url}`] })}
+${way({ name: 'Cursor', sub: '<code>~/.cursor/mcp.json</code>', code: ['c-cursor', 'the Cursor config', `{
   "mcpServers": {
     "flaset": {
       "url": "${url}"
     }
   }
-}`)}
+}`] })}
+</div>
+<div class="ways-col">
+${way({ name: 'Claude', sub: 'claude.ai and Desktop', text: 'Settings → Connectors → Add custom connector, then paste the server URL.' })}
+${way({ name: 'ChatGPT', text: 'Settings → Connectors → Advanced → Developer mode, then create a connector with the server URL.' })}
 </div>
 </div>
 </div>
@@ -128,42 +131,42 @@ const PAGE_CSS = `
 .mcp :is(h1,h2,h3,p,ul,dl,dd,pre){margin:0}
 .mcp ul{list-style:none}
 .mcp code{font-family:var(--font-mono);font-size:inherit}
-.mcp .hero{padding-block:clamp(48px,7vw,104px) clamp(48px,6.5vw,96px)}
-.mcp h1{max-width:13em;font-size:clamp(2.5rem,1.35rem + 4.6vw,5rem);text-wrap:balance}
-.mcp .lead{max-width:34em;color:var(--ink);margin-top:clamp(20px,2.2vw,32px);font-size:var(--text-lead);line-height:1.45;text-wrap:pretty}
-.mcp .sec{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--rule)}
-.mcp .sec:last-child{padding-bottom:0}
-.mcp h2{font-size:clamp(1.5rem,1.3rem + .8vw,1.875rem);line-height:1.15;letter-spacing:-.022em}
-.mcp .sec-body{min-width:0}
-.mcp .url{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 14px 14px 24px;border:1px solid var(--rule-strong);border-radius:var(--r-panel);background:var(--slip);box-shadow:var(--shadow-2)}
-.mcp .url code{min-width:0;font-weight:500;font-size:clamp(1rem,.78rem + 1.05vw,1.4375rem);line-height:1.3;letter-spacing:-.02em}
-.mcp .hint{margin-top:14px;font-size:var(--text-small);line-height:1.5;color:var(--muted)}
+.mcp .hero{padding-top:clamp(36px,7vw,96px);text-align:center}
+.mcp h1{font-size:clamp(2.6rem,1.5rem + 3.6vw,4.4rem);text-wrap:balance}
+.mcp .lead{max-width:46rem;margin:16px auto 0;color:var(--ink-2);font-size:var(--text-lead);line-height:1.45;text-wrap:balance}
+.mcp .sec{margin-top:clamp(40px,4.4vw,64px)}
+.mcp h2{margin-bottom:clamp(16px,1.8vw,22px);font-size:var(--text-title);line-height:1.15;letter-spacing:-.022em}
+.mcp .url{display:flex;align-items:center;gap:16px;padding:14px 14px 14px 24px;border:1px solid var(--rule-strong);border-radius:var(--r-panel);background:var(--slip);box-shadow:var(--shadow-2)}
+.mcp .url code{min-width:0;margin-right:auto;font-weight:500;font-size:clamp(1rem,.78rem + 1.05vw,1.4375rem);line-height:1.3;letter-spacing:-.02em}
+.mcp .hint{font-size:var(--text-small);line-height:1.5;color:var(--muted)}
 .mcp [data-copy]{display:none;flex:none;cursor:pointer}
 .js .mcp [data-copy]{display:inline-flex}
 .mcp .url .btn{min-width:6.75rem}
-.mcp .code .btn{min-width:5.25rem;margin:7px 7px 7px 0}
-.mcp .ways{margin-top:clamp(28px,3.4vw,44px)}
-.mcp .way{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-block:22px;border-top:1px solid var(--rule)}
-.mcp .way:last-child{padding-bottom:0}
+.mcp .way .btn{min-width:5.25rem}
+.mcp .ways,.mcp .ways-col{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.mcp .ways{margin-top:12px}
+.mcp .way{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px 20px 20px;border:1px solid var(--rule-strong);border-radius:var(--r-panel);background:var(--slip)}
+.mcp .way-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.js .mcp .way-head:has(.btn){min-height:44px;margin:-6px -8px 0 0}
+.js .mcp .way-head:has(.btn) h3{padding-top:6px}
 .mcp h3{font:600 1.0625rem/1.35 var(--font-body);letter-spacing:0}
 .mcp h3 span{display:block;margin-top:2px;font-weight:400;font-size:.875rem;color:var(--muted)}
 .mcp h3 code{font-size:.75rem}
-.mcp .way p{max-width:36em;color:var(--ink-2);text-wrap:pretty}
-.mcp .code{display:flex;align-items:flex-start;border:1px solid var(--rule);border-radius:var(--r-control);background:var(--slip)}
-.mcp .code pre{flex:1 1 0;min-width:0;padding:17px 16px;font-size:.8125rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.mcp .tools>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:18px;border-top:1px solid var(--rule)}
-.mcp .tools>div:first-child{padding-top:0;border-top:0}
+.mcp .way p{color:var(--ink-2);text-wrap:pretty}
+.mcp .way pre{font-size:.8125rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.mcp .tools{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 20px 24px;border-radius:var(--r-panel);background:var(--paper-2)}
 .mcp .tools dt{font-size:.8125rem;font-weight:500;line-height:1.9}
-.mcp .tools dd{color:var(--ink-2);text-wrap:pretty}
-.mcp .tools+.hint{margin-top:8px;padding-top:18px;border-top:1px solid var(--rule)}
+.mcp .tools dd{margin-top:2px;color:var(--ink-2);text-wrap:pretty}
+.mcp .tools+.hint{margin-top:12px}
 .mcp .routes{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.mcp .routes a{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px 22px;border:1px solid var(--rule-strong);border-radius:var(--r-panel);background:var(--slip);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.mcp .routes a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;height:100%;padding:16px 20px 18px;border:1px solid var(--rule-strong);border-radius:var(--r-panel);background:var(--slip);color:var(--ink);text-decoration:none;transition:border-color .15s}
 .mcp .routes a:hover{border-color:var(--ink)}
 .mcp .routes a:focus-visible{border-color:var(--ink);background:var(--paper-2)}
 .mcp .routes strong{font:700 1.375rem/1.15 var(--font-display);letter-spacing:-.015em}
 .mcp .routes span{font:400 .8125rem/1.5 var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
-@media (max-width:479px){.mcp .url{flex-direction:column;align-items:stretch;gap:14px;padding:20px 16px 16px}.mcp .url code{padding-inline:4px}.mcp .code{flex-direction:column;align-items:flex-end}.mcp .code pre{flex:none;width:100%;padding-bottom:6px;font-size:.75rem}.mcp .code .btn{margin:0 7px 7px 0}}
-@media (min-width:640px){.mcp .way{grid-template-columns:11rem minmax(0,1fr);gap:24px;align-items:start}.mcp .way h3{padding-top:1.05em}.mcp .way p{padding-top:1.05em}.mcp .tools>div{grid-template-columns:11rem minmax(0,1fr);gap:24px;align-items:baseline}.mcp .routes{grid-template-columns:1fr 1fr}}
-@media (min-width:960px){.mcp .sec{grid-template-columns:15rem minmax(0,1fr);gap:48px}.mcp .sec>h2{padding-top:.2em}}
+@media (max-width:639px){.mcp .url{flex-direction:column;align-items:stretch;gap:10px;padding:20px 16px 16px}.mcp .url code,.mcp .url .hint{padding-inline:4px}.mcp .url .btn{margin-top:4px}.mcp .way pre{font-size:.75rem}}
+@media (min-width:640px){.mcp .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;padding:28px 28px 30px}.mcp .routes{grid-template-columns:1fr 1fr}}
+@media (min-width:860px){.mcp .ways{grid-template-columns:repeat(2,minmax(0,1fr))}.mcp .ways-col{grid-auto-rows:auto}.mcp .ways-col:last-child{grid-auto-rows:1fr}}
+@media (min-width:1000px){.mcp .tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;padding:32px 32px 34px}}
 `;
 export const LANDING_CSS = SITE_BASE_CSS + PAGE_CSS;
