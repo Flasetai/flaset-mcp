@@ -1,0 +1,38 @@
+{
+  "name": "flaset-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Flaset Flash Agent as an MCP server: read-only tools for Flash Deals on Robinhood Chain, for any AI assistant.",
+  "license": "MIT",
+  "author": "Flaset",
+  "homepage": "https://flaset.ai/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Flasetai/flaset-mcp.git"
+  },
+  "keywords": ["flaset", "mcp", "model-context-protocol", "flash-deals", "flash-agent", "viem", "cloudflare-workers"],
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "bin": { "flaset-mcp": "./dist/flaset-mcp-stdio.mjs" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/mcp.test.mjs",
+    "test:live": "node scripts/build.mjs && node test/live.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "stdio": "node dist/flaset-mcp-stdio.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "docs-index": "node scripts/docs-index.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "viem": "^2.57.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.3",
+    "wrangler": "4.168.0"
+  }
+}

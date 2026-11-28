@@ -1,0 +1,32 @@
+# The Cloudflare Worker for the hosted server. It binds no secret by default: every tool reads public data.
+# Deploy to your own account with `npx wrangler deploy` (wrangler asks for the account, or set CLOUDFLARE_ACCOUNT_ID).
+name = "flaset-mcp"
+main = "src/worker.ts"
+compatibility_date = "2026-11-20"
+minify = true
+workers_dev = true
+preview_urls = false
+
+# routes = [{ pattern = "example.com/mcp", zone_name = "example.com" }, { pattern = "example.com/mcp/*", zone_name = "example.com" }]
+
+[vars]
+MCP_ENABLED = "1"
+# MCP_REPO_URL = "https://github.com/<you>/flaset-mcp"
+
+# Optional secret: a Robinhood Chain RPC with its own key, used first (wrangler secret put MCP_RPC_URL).
+# Without it, list_vestings may be refused from the Worker: the public RPC rate-limits shared cloud addresses.
+
+# Rate limits: a Durable Object per client (IPv4, or IPv6 by its /64), 60 calls a minute and 10 for the chain-heavy tools.
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "Limiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Limiter"]
+
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = false

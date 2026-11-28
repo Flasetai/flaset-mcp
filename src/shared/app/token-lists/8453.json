@@ -1,0 +1,34 @@
+{
+ "chainId": 8453,
+ "checked": {
+  "block": 58716107,
+  "date": "2026-11-17",
+  "rpc": "https://base-rpc.publicnode.com"
+ },
+ "native": {
+  "symbol": "ETH",
+  "name": "Ether",
+  "decimals": 18,
+  "wrapped": "0x4200000000000000000000000000000000000006",
+  "logo": "eth"
+ },
+ "tokens": [
+  {
+   "address": "0x4200000000000000000000000000000000000006",
+   "symbol": "WETH",
+   "name": "Wrapped Ether",
+   "decimals": 18,
+   "kind": "wrapped",
+   "logo": "weth",
+   "source": "base-docs"
+  },
+  {
+   "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "symbol": "USDC",
+   "name": "USD Coin",
+   "decimals": 6,
+   "kind": "stable",
+   "source": "circle"
+  }
+ ]
+}
