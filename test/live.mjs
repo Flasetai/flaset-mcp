@@ -7,7 +7,7 @@ import { privateKeyToAccount, generatePrivateKey } from 'viem/accounts';
 
 const server = m.createServer();
 const [a, b] = m.InMemoryTransport.createLinkedPair();
-const client = new m.Client({ name: 'l1128-live', version: '0' });
+const client = new m.Client({ name: 'flaset-mcp-live', version: '0' });
 await Promise.all([server.connect(a), client.connect(b)]);
 
 const USDG = '0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168';
