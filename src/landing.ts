@@ -1,3 +1,4 @@
+import { SITE_BASE_CSS, SITE_FOOTER, SITE_HEADER, SITE_SPRITE } from './landing-site.ts';
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const TITLE = 'The Flaset MCP server';
 const LEAD = 'Use this MCP server to check and draft Flash Deals in Claude, ChatGPT, Cursor, or any other MCP-compatible assistant.';
@@ -13,8 +14,7 @@ const TOOLS: [
     ['token_info', 'Read token symbol, name, decimals, supply, logo, Flaset listing status, and imitation warnings by contract address.'],
     ['search_docs', 'Search the Flaset docs and return the most relevant sections with links.'],
 ];
-const MARK = '<svg class="mark" width="36" height="30" viewBox="0 0 100 82.73" aria-hidden="true" focusable="false"><defs><linearGradient id="fm-ink" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FF7426"/><stop offset="1" stop-color="#E4460B"/></linearGradient><linearGradient id="fm-hot" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#F35913"/><stop offset="0.55" stop-color="#FF8C33"/><stop offset="1" stop-color="#F86A1C"/></linearGradient></defs><path fill="url(#fm-ink)" fill-rule="evenodd" d="M39.336 82.729C27.253 82.656 16.539 78.9 9.317 72.202C2.094 65.505 -1.109 56.357 0.341 46.569C1.792 36.781 7.79 27.068 17.147 19.355C26.505 11.641 38.539 6.49 50.865 4.921L30.038 62.143L52.865 45.558Z"/><path fill="url(#fm-hot)" fill-rule="evenodd" d="M60.664 0C72.747 0.072 83.461 3.829 90.683 10.526C97.906 17.223 101.109 26.372 99.659 36.16C98.208 45.948 92.21 55.661 82.853 63.374C73.495 71.088 61.461 76.239 49.135 77.807L69.962 20.586L47.135 37.171Z"/></svg>';
-export const LANDING_SCRIPT = `(()=>{const d=document,s=d.getElementById("copied");d.documentElement.classList.add("js");d.addEventListener("click",async(e)=>{const b=e.target instanceof Element?e.target.closest("[data-copy]"):null;if(!b)return;const t=d.getElementById(b.getAttribute("data-copy"));if(!t)return;try{await navigator.clipboard.writeText(t.textContent)}catch{const r=d.createRange(),g=getSelection();r.selectNodeContents(t);g.removeAllRanges();g.addRange(r);return}const l=b.querySelector("span");l.textContent="Copied";s.textContent="Copied";clearTimeout(b.t);b.t=setTimeout(()=>{l.textContent="Copy";s.textContent=""},1600)})})();`;
+export const LANDING_SCRIPT = `(()=>{document.documentElement.classList.add("js");const s=e=>{const t=e.viewTransition;t&&(t.ready.catch(()=>{}),t.finished.catch(()=>{}),t.updateCallbackDone.catch(()=>{}))};addEventListener("pageswap",s),addEventListener("pagereveal",s),addEventListener("unhandledrejection",e=>{/Transition was (aborted|skipped)/.test(e.reason?.message??"")&&e.preventDefault()});var f=document.querySelector("[data-header]");if(f){let t=null,n=()=>{let e=scrollY>6;e!==t&&(t=e,f.toggleAttribute("data-stuck",e))};addEventListener("scroll",n,{passive:!0}),n()}var o=document.querySelector("[data-menu]");if(o&&f){let t=o.querySelector("summary"),n=[document.getElementById("main"),document.querySelector(".site-footer")].filter(Boolean),e=()=>{document.documentElement.style.setProperty("overflow",o.open?"hidden":""),f.toggleAttribute("data-menu-open",o.open);for(let r of n)r.inert=o.open},a=()=>{o.open=!1,e()},s=r=>{o.open&&(r&&t.focus(),a())};o.addEventListener("toggle",e),t.addEventListener("click",r=>{o.open&&(r.preventDefault(),s(!1))}),document.addEventListener("keydown",r=>{if(!o.open)return;if(r.key==="Escape"){s(!0);return}if(r.key!=="Tab")return;let u=[...f.querySelectorAll("a[href], summary, .menu-res-btn")].filter(g=>g.getClientRects().length&&!g.closest("[inert]")),p=u[0],y=u[u.length-1],v=document.activeElement;f.contains(v)?r.shiftKey&&v===p?(r.preventDefault(),y.focus()):!r.shiftKey&&v===y&&(r.preventDefault(),p.focus()):(r.preventDefault(),(r.shiftKey?y:p).focus())}),o.querySelectorAll("a").forEach(r=>r.addEventListener("click",a)),o.querySelector("[data-menu-veil]")?.addEventListener("click",r=>{r.target===r.currentTarget&&s(!1)}),addEventListener("pageshow",r=>{r.persisted&&o.open&&a()}),matchMedia("(min-width: 62.01rem)").addEventListener("change",r=>{r.matches&&o.open&&a()});let i=o.querySelector(".menu-res-btn"),m=i&&document.getElementById(i.getAttribute("aria-controls"));if(m){let r=u=>{i.setAttribute("aria-expanded",String(u)),m.inert=!u};r(!1),i.addEventListener("click",()=>r(i.getAttribute("aria-expanded")!=="true")),o.addEventListener("toggle",()=>{o.open||r(!1)})}}document.addEventListener("click",async t=>{let n=t.target.closest?.("[data-copy]");if(!n)return;let e=n.getAttribute("data-copy")??"",a=(document.getElementById(e)?.textContent??e).trim();if(!a)return;try{await navigator.clipboard.writeText(a)}catch{return}let s=n.querySelector("[data-copy-label]")??n,i=s.textContent;s.textContent="Copied",setTimeout(()=>{s.textContent=i},1200);let m=document.querySelector("[data-copy-status]");m&&(m.textContent="Copied "+a)});var c=document.querySelector(".nav-res-btn"),l=c&&document.getElementById(c.getAttribute("aria-controls"));if(l){let t=()=>c.getAttribute("aria-expanded")==="true",n=(e,a)=>{c.setAttribute("aria-expanded",String(e)),l.toggleAttribute("data-open",e),a&&(e?l.querySelector("a"):c).focus()};c.addEventListener("click",()=>n(!t())),c.addEventListener("keydown",e=>{e.key==="ArrowDown"&&(e.preventDefault(),n(!0,!0))}),l.addEventListener("keydown",e=>{if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;e.preventDefault();let a=[...l.querySelectorAll("a")],s=a.indexOf(document.activeElement);a[(s+(e.key==="ArrowDown"?1:a.length-1))%a.length].focus()}),document.addEventListener("keydown",e=>{e.key==="Escape"&&t()&&n(!1,!0)}),document.addEventListener("click",e=>{t()&&!e.target.closest?.(".nav-res, .res-panel")&&n(!1)}),l.addEventListener("focusout",e=>{t()&&!l.contains(e.relatedTarget)&&e.relatedTarget!==c&&n(!1)})}})();`;
 let csp: Promise<string> | undefined;
 export function landingCsp(): Promise<string> {
     return (csp ??= crypto.subtle.digest('SHA-256', new TextEncoder().encode(LANDING_SCRIPT)).then((hash) => `default-src 'none'; style-src 'self'; script-src 'sha256-${btoa(String.fromCharCode(...new Uint8Array(hash)))}'; font-src https://flaset.ai; img-src https://flaset.ai; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`));
@@ -25,7 +25,7 @@ const stamp = (s: string) => {
         h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
     return (h >>> 0).toString(36);
 };
-const copy = (id: string, what: string) => `<button class="copy" type="button" data-copy="${id}" aria-label="Copy ${what}"><span>Copy</span></button>`;
+const copy = (id: string, what: string, main = false) => `<button class="btn ${main ? 'btn-primary' : 'btn-line'} btn-sm" type="button" data-copy="${id}" aria-label="Copy ${what}"><span class="btn-text" data-copy-label>Copy</span>${main ? '<span class="btn-on"></span>' : ''}</button>`;
 const block = (id: string, what: string, code: string) => `<div class="code"><pre><code id="${id}">${code}</code></pre>${copy(id, what)}</div>`;
 export function landingHtml(o: {
     mcpUrl: string;
@@ -51,17 +51,16 @@ export function landingHtml(o: {
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Flaset MCP server">
 <meta name="twitter:description" content="${esc(PREVIEW)}">
+<meta name="theme-color" content="#fff4ea">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="https://flaset.ai/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/mcp/style.css?v=${stamp(LANDING_CSS)}">
 </head>
-<body>
-<header class="top">
-<div class="bar">
-<a class="lockup" href="https://flaset.ai/" aria-label="Flaset home">${MARK}<span class="wordmark" aria-hidden="true">FLASET</span></a>
-<nav aria-label="Main"><ul><li><a href="https://flaset.ai/docs/">Docs</a></li>${repo ? `<li><a href="${repo}">GitHub</a></li>` : ''}</ul></nav>
-</div>
-</header>
-<main>
+<body class="page-mcp">
+<a class="skip" href="#main">Skip to content</a>
+${SITE_SPRITE}
+${SITE_HEADER}
+<main id="main" class="mcp">
 <div class="hero">
 <h1>${esc(TITLE)}</h1>
 <p class="lead">${esc(LEAD)}</p>
@@ -70,8 +69,8 @@ export function landingHtml(o: {
 <section class="sec" aria-labelledby="add">
 <h2 id="add">Add it</h2>
 <div class="sec-body">
-<div class="url"><code id="c-url">${url}</code><button class="copy copy-main" type="button" data-copy="c-url" aria-label="Copy the server URL"><span>Copy</span></button></div>
-<p class="note">Streamable HTTP, no sign-in.</p>
+<div class="url"><code id="c-url">${url}</code>${copy('c-url', 'the server URL', true)}</div>
+<p class="hint">Streamable HTTP, no sign-in.</p>
 <div class="ways">
 <div class="way">
 <h3>Claude Code</h3>
@@ -105,7 +104,7 @@ ${block('c-cursor', 'the Cursor config', `{
 <dl class="tools">
 ${TOOLS.map(([n, d]) => `<div><dt><code>${n}</code></dt><dd>${esc(d)}</dd></div>`).join('\n')}
 </dl>
-<p class="note">Flash Deals run on Robinhood Chain today, with more networks to come.</p>
+<p class="hint">Flash Deals run on Robinhood Chain today, with more networks to come.</p>
 </div>
 </section>
 
@@ -117,78 +116,54 @@ ${TOOLS.map(([n, d]) => `<div><dt><code>${n}</code></dt><dd>${esc(d)}</dd></div>
 </ul>
 </section>
 </main>
-<footer class="foot"><a href="https://flaset.ai/">flaset.ai</a></footer>
-<p id="copied" class="vh" role="status"></p>
+${SITE_FOOTER}
+<p class="vh" role="status" data-copy-status></p>
 <script>${LANDING_SCRIPT}</script>
 </body>
 </html>
 `;
 }
-export const LANDING_CSS = `@font-face{font-family:"Archivo Display";src:url(https://flaset.ai/assets/fonts/archivo-display.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url(https://flaset.ai/assets/fonts/hanken-grotesk-latin-wght-400-700.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Martian Mono";src:url(https://flaset.ai/assets/fonts/martian-mono.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
-:root{--paper:oklch(97.3% .018 64.9);--slip:oklch(99.2% .006 75.4);--ink:oklch(20.5% .014 55);--ink-2:oklch(39% .014 55);--muted:oklch(48.5% .013 55);--rule:oklch(90.6% .032 62.8);--rule-2:oklch(85% .043 61.4);--pill:oklch(20.5% .014 55 / .05);--act:oklch(61.6% .203 36.7);--act-down:oklch(57.5% .2 36);--on-act:oklch(99.5% .003 67.8);--display:"Archivo Display",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--gut:clamp(20px,2.2vw + 12px,48px);--shadow-1:0 1px 2px oklch(20.5% .014 55 / .06);--shadow-2:0 1px 2px oklch(20.5% .014 55 / .05),0 14px 34px -14px oklch(20.5% .014 55 / .16);color-scheme:light}
-*,*:before,*:after{box-sizing:border-box}
-html{background:var(--paper);-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
-h1,h2,h3,p,ul,dl,dd,pre{margin:0}
-ul{padding:0;list-style:none}
-a{color:inherit}
-code{font-family:var(--mono)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.top{padding:16px var(--gut) 0}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1184px;min-height:64px;margin:0 auto;padding:0 10px 0 18px;border-radius:18px;background:var(--slip);box-shadow:0 0 0 1px #1c16110f,var(--shadow-1)}
-.lockup{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
-.mark{flex:none}
-.wordmark{font:700 1.32rem/1 var(--display);letter-spacing:-.02em}
-.bar ul{display:flex;gap:2px}
-.bar li a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-weight:500;font-size:.9375rem;text-decoration:none}
-.bar li a:hover{background:var(--pill)}
-main,.foot{max-width:calc(1120px + 2 * var(--gut));margin:0 auto;padding-inline:var(--gut)}
-.hero{padding-block:clamp(56px,8vw,120px) clamp(48px,6.5vw,96px)}
-h1{max-width:13em;font:700 clamp(2.5rem,1.35rem + 4.6vw,5rem)/.98 var(--display);letter-spacing:-.038em;text-wrap:balance}
-.lead{max-width:34em;margin-top:clamp(20px,2.2vw,32px);font-size:clamp(1.13rem,1.03rem + .4vw,1.4rem);line-height:1.45;text-wrap:pretty}
-.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--rule)}
-h2{font:700 clamp(1.5rem,1.3rem + .8vw,1.875rem)/1.15 var(--display);letter-spacing:-.022em}
-.sec-body{min-width:0}
-.url{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 14px 14px 24px;border:1px solid var(--rule-2);border-radius:20px;background:var(--slip);box-shadow:var(--shadow-2)}
-.url code{min-width:0;font-weight:500;font-size:clamp(1rem,.78rem + 1.05vw,1.4375rem);line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
-.note{margin-top:14px;font-size:.9375rem;line-height:1.5;color:var(--muted)}
-.copy{display:none;flex:none;position:relative;align-items:center;justify-content:center;min-width:4.5rem;min-height:2rem;padding:0 .625rem;border:1px solid var(--rule-2);border-radius:8px;background:var(--slip);color:var(--ink);font:500 .8125rem/1 var(--body);cursor:pointer;transition:border-color .14s,background-color .14s}
-.js .copy{display:inline-flex}
-.copy:before{content:"";position:absolute;inset:-8px -4px}
-.copy:hover{border-color:var(--ink)}
-.copy-main{min-width:7rem;min-height:48px;padding:0 22px;border-color:transparent;border-radius:12px;background:var(--act);color:var(--on-act);font-weight:700;font-size:1.1875rem;letter-spacing:-.012em;box-shadow:inset 0 1px 0 oklch(100% 0 0 / .24),0 1px 2px oklch(42% .14 37 / .3)}
-.copy-main:hover{border-color:transparent;background:var(--act-down)}
-.copy-main:before{content:none}
-.ways{margin-top:clamp(28px,3.4vw,44px)}
-.way{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-block:22px;border-top:1px solid var(--rule)}
-.way:last-child{padding-bottom:0}
-h3{font:600 1.0625rem/1.35 var(--body)}
-h3 span{display:block;margin-top:2px;font-weight:400;font-size:.875rem;color:var(--muted)}
-h3 code{font-size:.75rem}
-.way p{max-width:36em;color:var(--ink-2);text-wrap:pretty}
-.code{position:relative;border:1px solid var(--rule);border-radius:12px;background:var(--slip)}
-.code pre{padding:14px 16px;font-size:.8125rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.js .code pre{padding-right:6rem}
-.code .copy{position:absolute;top:10px;right:10px}
-.tools>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:18px;border-top:1px solid var(--rule)}
-.tools>div:first-child{padding-top:0;border-top:0}
-.tools dt{font-size:.8125rem;font-weight:500;line-height:1.9}
-.tools dd{color:var(--ink-2);text-wrap:pretty}
-.tools+.note{margin-top:8px;padding-top:18px;border-top:1px solid var(--rule)}
-.routes{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.routes a{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px 22px;border:1px solid var(--rule-2);border-radius:20px;background:var(--slip);text-decoration:none;transition:border-color .15s}
-.routes a:hover{border-color:var(--ink)}
-.routes strong{font:700 1.375rem/1.15 var(--display);letter-spacing:-.015em}
-.routes span{font:400 .8125rem/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
-.foot{display:flex;padding-block:8px 28px}
-.foot a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;color:var(--muted);text-underline-offset:.18em}
-.foot a:hover{color:var(--ink)}
-@media (max-width:359px){.bar{gap:8px;padding:0 4px 0 12px}.bar li a{padding:0 9px}}
-@media (max-width:479px){.url{flex-direction:column;align-items:stretch;gap:14px;padding:20px 16px 16px}.url code{padding-inline:4px}.code pre{font-size:.75rem}.js .code pre{padding:14px 16px 56px}.code .copy{top:auto;bottom:10px}}
-@media (min-width:640px){.way{grid-template-columns:11rem minmax(0,1fr);gap:24px;align-items:start}.way h3{padding-top:.7em}.way p{padding-top:.7em}.tools>div{grid-template-columns:11rem minmax(0,1fr);gap:24px;align-items:baseline}.routes{grid-template-columns:1fr 1fr}}
-@media (min-width:960px){.sec{grid-template-columns:15rem minmax(0,1fr);gap:48px}.sec>h2{padding-top:.2em}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+const PAGE_CSS = `
+.mcp{width:100%;max-width:var(--bar-max);margin-inline:auto;padding-inline:var(--bar-gut)}
+.mcp :is(h1,h2,h3,p,ul,dl,dd,pre){margin:0}
+.mcp ul{list-style:none}
+.mcp code{font-family:var(--font-mono);font-size:inherit}
+.mcp .hero{padding-block:clamp(48px,7vw,104px) clamp(48px,6.5vw,96px)}
+.mcp h1{max-width:13em;font-size:clamp(2.5rem,1.35rem + 4.6vw,5rem);text-wrap:balance}
+.mcp .lead{max-width:34em;color:var(--ink);margin-top:clamp(20px,2.2vw,32px);font-size:var(--text-lead);line-height:1.45;text-wrap:pretty}
+.mcp .sec{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--rule)}
+.mcp .sec:last-child{padding-bottom:0}
+.mcp h2{font-size:clamp(1.5rem,1.3rem + .8vw,1.875rem);line-height:1.15;letter-spacing:-.022em}
+.mcp .sec-body{min-width:0}
+.mcp .url{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 14px 14px 24px;border:1px solid var(--rule-strong);border-radius:var(--r-panel);background:var(--slip);box-shadow:var(--shadow-2)}
+.mcp .url code{min-width:0;font-weight:500;font-size:clamp(1rem,.78rem + 1.05vw,1.4375rem);line-height:1.3;letter-spacing:-.02em}
+.mcp .hint{margin-top:14px;font-size:var(--text-small);line-height:1.5;color:var(--muted)}
+.mcp [data-copy]{display:none;flex:none;cursor:pointer}
+.js .mcp [data-copy]{display:inline-flex}
+.mcp .url .btn{min-width:6.75rem}
+.mcp .code .btn{min-width:5.25rem;margin:7px 7px 7px 0}
+.mcp .ways{margin-top:clamp(28px,3.4vw,44px)}
+.mcp .way{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-block:22px;border-top:1px solid var(--rule)}
+.mcp .way:last-child{padding-bottom:0}
+.mcp h3{font:600 1.0625rem/1.35 var(--font-body);letter-spacing:0}
+.mcp h3 span{display:block;margin-top:2px;font-weight:400;font-size:.875rem;color:var(--muted)}
+.mcp h3 code{font-size:.75rem}
+.mcp .way p{max-width:36em;color:var(--ink-2);text-wrap:pretty}
+.mcp .code{display:flex;align-items:flex-start;border:1px solid var(--rule);border-radius:var(--r-control);background:var(--slip)}
+.mcp .code pre{flex:1 1 0;min-width:0;padding:17px 16px;font-size:.8125rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.mcp .tools>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:18px;border-top:1px solid var(--rule)}
+.mcp .tools>div:first-child{padding-top:0;border-top:0}
+.mcp .tools dt{font-size:.8125rem;font-weight:500;line-height:1.9}
+.mcp .tools dd{color:var(--ink-2);text-wrap:pretty}
+.mcp .tools+.hint{margin-top:8px;padding-top:18px;border-top:1px solid var(--rule)}
+.mcp .routes{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.mcp .routes a{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px 22px;border:1px solid var(--rule-strong);border-radius:var(--r-panel);background:var(--slip);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.mcp .routes a:hover{border-color:var(--ink)}
+.mcp .routes a:focus-visible{border-color:var(--ink);background:var(--paper-2)}
+.mcp .routes strong{font:700 1.375rem/1.15 var(--font-display);letter-spacing:-.015em}
+.mcp .routes span{font:400 .8125rem/1.5 var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:479px){.mcp .url{flex-direction:column;align-items:stretch;gap:14px;padding:20px 16px 16px}.mcp .url code{padding-inline:4px}.mcp .code{flex-direction:column;align-items:flex-end}.mcp .code pre{flex:none;width:100%;padding-bottom:6px;font-size:.75rem}.mcp .code .btn{margin:0 7px 7px 0}}
+@media (min-width:640px){.mcp .way{grid-template-columns:11rem minmax(0,1fr);gap:24px;align-items:start}.mcp .way h3{padding-top:1.05em}.mcp .way p{padding-top:1.05em}.mcp .tools>div{grid-template-columns:11rem minmax(0,1fr);gap:24px;align-items:baseline}.mcp .routes{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.mcp .sec{grid-template-columns:15rem minmax(0,1fr);gap:48px}.mcp .sec>h2{padding-top:.2em}}
 `;
+export const LANDING_CSS = SITE_BASE_CSS + PAGE_CSS;

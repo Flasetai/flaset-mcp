@@ -150,6 +150,8 @@ test('Worker: landing, CORS preflight, methods, content type, size, batch, switc
   assert.equal(html.match(/<script/gi).length, 1);
   assert.ok(page.headers.get('content-security-policy').includes(`script-src 'sha256-${createHash('sha256').update(scripts[0]).digest('base64')}'`));
   for (const tool of m.TOOL_NAMES) assert.ok(html.includes(`<code>${tool}</code>`), tool);
+  for (const part of ['class="site-header"', 'class="site-footer"', 'class="btn btn-primary btn-sm" type="button" data-copy="c-url"']) assert.ok(html.includes(part), part);
+  assert.doesNotMatch(html, /href="\/(?!mcp\/style\.css)/);
   for (const meta of html.match(/<(title|meta)[^>]*>[^<]*/g)) assert.doesNotMatch(meta, /robinhood|base|bnb|ethereum|chain/i, meta);
   assert.equal((await at('/mcp/style.css')).status, 200);
   assert.equal((await at('/mcp/healthz')).status, 200);
