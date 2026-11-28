@@ -1,7 +1,7 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { createServer, TOOL_NAMES } from './server.ts';
 import { SERVER_VERSION } from './config.ts';
-import { LANDING_CSS, landingHtml } from './landing.ts';
+import { LANDING_CSS, landingCsp, landingHtml } from './landing.ts';
 interface LimiterNamespace {
     idFromName(name: string): unknown;
     get(id: unknown): {
@@ -29,7 +29,6 @@ const SAFE: Record<string, string> = {
     'cache-control': 'no-store',
     'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
 };
-const PAGE_CSP = "default-src 'none'; style-src 'self'; font-src https://flaset.ai; img-src https://flaset.ai; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const json = (status: number, body: unknown, extra: Record<string, string> = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...CORS, ...SAFE, ...extra } });
 const rpcError = (status: number, code: number, message: string, extra: Record<string, string> = {}) => json(status, { jsonrpc: '2.0', error: { code, message }, id: null }, extra);
 const windows = new Map<string, {
@@ -128,7 +127,7 @@ export async function handle(request: Request, env: Env): Promise<Response> {
         const accept = (request.headers.get('accept') ?? '').toLowerCase();
         if (accept.includes('text/html')) {
             const mcpUrl = `${url.origin}/mcp`;
-            return new Response(request.method === 'HEAD' ? null : landingHtml({ mcpUrl, pageUrl: mcpUrl, repoUrl: env.MCP_REPO_URL || undefined }), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', ...SAFE, 'cache-control': 'public, max-age=300', 'content-security-policy': PAGE_CSP } });
+            return new Response(request.method === 'HEAD' ? null : landingHtml({ mcpUrl, pageUrl: mcpUrl, repoUrl: env.MCP_REPO_URL || undefined }), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', ...SAFE, 'cache-control': 'public, max-age=300', 'content-security-policy': await landingCsp() } });
         }
         if (!accept.includes('text/event-stream'))
             return json(200, LANDING);

@@ -3,6 +3,7 @@
 // Nothing here reaches a network: the server gets a fetch that fails the test if it is called. LIVE=1 runs live.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import * as m from '../dist/test-entry.mjs';
 
 const noNet = async (u) => { throw new Error(`network call in an offline test: ${String(u).slice(0, 60)}`); };
@@ -141,8 +142,12 @@ test('Worker: landing, CORS preflight, methods, content type, size, batch, switc
   assert.match(page.headers.get('content-security-policy'), /default-src 'none'; style-src 'self'/);
   const html = await page.text();
   assert.match(html, /claude mcp add --transport http flaset https:\/\/flaset-mcp\.example\/mcp/);
-  assert.match(html, /Never give an assistant your private key or seed phrase/);
-  assert.doesNotMatch(html, /<script/i);
+  assert.doesNotMatch(html, /seed phrase|private key|never signs/i);
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
+  assert.equal(scripts.length, 1);
+  assert.equal(html.match(/<script/gi).length, 1);
+  assert.ok(page.headers.get('content-security-policy').includes(`script-src 'sha256-${createHash('sha256').update(scripts[0]).digest('base64')}'`));
+  for (const tool of m.TOOL_NAMES) assert.ok(html.includes(`<code>${tool}</code>`), tool);
   for (const meta of html.match(/<(title|meta)[^>]*>[^<]*/g)) assert.doesNotMatch(meta, /robinhood|base|bnb|ethereum|chain/i, meta);
   assert.equal((await at('/mcp/style.css')).status, 200);
   assert.equal((await at('/mcp/healthz')).status, 200);
