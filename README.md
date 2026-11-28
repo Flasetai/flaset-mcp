@@ -1,47 +1,51 @@
 # Flaset MCP server
 
-Flaset Flash Agent as an [MCP](https://modelcontextprotocol.io) server. Claude, ChatGPT, Cursor and any other assistant that speaks MCP can check Flash Deal links, draft deals, read vestings, receipts and tokens, and search the Flaset docs.
+## What it is
 
-**Hosted:** `https://flaset.ai/mcp` (Streamable HTTP, no sign-in)
-
-## Safety
-
-- Every tool is **read-only**. Nothing here signs or sends a transaction, and the server holds no key.
-- `draft_deal` returns a link to the Flaset app with the Deal form filled in. You open it, connect your own wallet, check every field and sign there.
-- **Never give an assistant, or any tool, your private key or seed phrase.**
-
-## Tools
-
-| Tool | What it does |
-|---|---|
-| `check_deal_link` | Reads a Flash Deal link and checks it on chain, as the app's buyer page does: terms, fee, who may buy, vesting, deadline, the seller's signature, whether it is still open and the seller can deliver; with `taker`, whether that wallet may take it and can pay. |
-| `draft_deal` | Fills in a Flash Deal and returns an unsigned link to the app's Deal form. With `seller`, also checks the balance, the token and the fee on chain. |
-| `list_vestings` | The Flash Deals vestings of a wallet: unlocked, claimed, claimable now, next unlock. |
-| `read_receipt` | A transaction as the Flaset receipt shows it: what moved, to whom, the protocol fee, the vesting stream. |
-| `token_info` | A token by its contract: symbol, name, decimals, supply, whether the app lists it, lookalike and lure warnings, and its logo. |
-| `search_docs` | Searches the Flaset docs (built in; a search fetches nothing). |
-
-Flash Deals runs on Robinhood Chain today; more networks come later.
+The Flaset MCP server gives AI assistants read-only tools for Flash Deals and the Flaset docs. A Flash Deal exchanges tokens for a fixed price in one transaction. A deal can include vesting. Flash Deals runs on Robinhood Chain today. More networks will follow.
 
 ## Add it
 
-**Claude Code**
+The hosted server at `https://flaset.ai/mcp` uses Streamable HTTP. You do not need to sign in.
+
+Claude Code:
 
 ```sh
 claude mcp add --transport http flaset https://flaset.ai/mcp
 ```
 
-**Claude (claude.ai and Desktop):** Settings → Connectors → Add custom connector, then paste `https://flaset.ai/mcp`.
+Claude (claude.ai and Desktop): Settings → Connectors → Add custom connector, then paste `https://flaset.ai/mcp`.
 
-**ChatGPT:** Settings → Connectors → Advanced → Developer mode, then create a connector with `https://flaset.ai/mcp`.
+ChatGPT: Settings → Connectors → Advanced → Developer mode, then create a connector with `https://flaset.ai/mcp`.
 
-**Cursor** (`~/.cursor/mcp.json`):
+Cursor (`~/.cursor/mcp.json`):
 
 ```json
 { "mcpServers": { "flaset": { "url": "https://flaset.ai/mcp" } } }
 ```
 
-## Run it locally (stdio)
+## Tools
+
+| Tool | What it returns |
+|---|---|
+| `check_deal_link` | The deal terms and on-chain checks for the seller's signature, whether the deal is still open and whether the seller can deliver. With `taker`, it also checks whether that wallet can buy and pay. |
+| `draft_deal` | A link to the Flaset app's deal form with the draft filled in. With `seller`, it also checks the balance, token and fee on chain. |
+| `list_vestings` | A wallet's incoming and outgoing vestings, including how much has vested, how much the recipient has claimed, how much they can claim now and when the next portion vests. |
+| `read_receipt` | For a Flash Deal transaction, what moved, who received it, the protocol fee and the buyer's vesting stream. |
+| `token_info` | The token's symbol, name, decimals and supply, whether the app lists it, warnings about lookalikes or links in its name, and its logo. |
+| `search_docs` | The best-matching sections of the Flaset docs, with links. The search uses a local copy and does not fetch pages. |
+
+## Safety
+
+Every tool is read-only. Nothing signs or sends a transaction. The server holds no key.
+
+`draft_deal` returns a link to the Flaset app with the deal form filled in. Open the link in the app. Connect your own wallet. Check every field before you sign in the app.
+
+**Never give an assistant or any tool your private key or seed phrase.**
+
+## Run it yourself
+
+Run the server locally over stdio:
 
 ```sh
 git clone https://github.com/Flasetai/flaset-mcp.git
@@ -51,25 +55,25 @@ npm run build
 node dist/flaset-mcp-stdio.mjs
 ```
 
-In a client config, for example Claude Desktop's `claude_desktop_config.json`:
+For Claude Desktop, put this in `claude_desktop_config.json` and replace `/path/to/flaset-mcp` with the path to your checkout:
 
 ```json
 { "mcpServers": { "flaset": { "command": "node", "args": ["/path/to/flaset-mcp/dist/flaset-mcp-stdio.mjs"] } } }
 ```
 
-It reads the same public data as the hosted server and needs no key.
+The local server reads the same public data as the hosted server. It needs no key.
 
 ## Develop
 
 ```sh
-npm test            # build, then the offline tests (no network)
-npm run test:live   # every tool against the public RPC, read-only
+npm test            # build, then run the offline tests
+npm run test:live   # run every tool against the public RPC, read-only
 npm run typecheck
-npx wrangler deploy # the Worker, to your own Cloudflare account (see wrangler.toml)
+npx wrangler deploy # deploy to your own Cloudflare account (see wrangler.toml)
 ```
 
-`wrangler dev` needs workerd's install script: if npm held it back, run `npm install-scripts approve workerd`.
+`wrangler dev` needs the `workerd` install script. If npm blocked it, run `npm install-scripts approve workerd`.
 
-`src/` is the server. `src/shared/` holds the parts of the Flaset SDK, app and Flash Agent it reads deals, vestings, receipts and tokens with, so its answers match the app.
+License: MIT.
 
-Docs: [flaset.ai/docs](https://flaset.ai/docs/)
+Docs: [Flaset docs](https://flaset.ai/docs/)

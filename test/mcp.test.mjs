@@ -34,7 +34,9 @@ test('tools/list: the six tools, each read-only, each with an input schema', asy
   assert.doesNotMatch(JSON.stringify(tools), /private ?key"|mnemonic"|seed"|"secret/i);
   const info = c.getServerVersion();
   assert.equal(info.name, 'flaset-flash-agent');
-  assert.match(c.getInstructions(), /never pass one/);
+  assert.match(c.getInstructions(), /Never ask for or pass along a private key or seed phrase/);
+  for (const t of tools) assert.ok(t.description && !/—|–/.test(t.description), t.name);
+  for (const t of tools) for (const [k, p] of Object.entries(t.inputSchema.properties)) assert.ok(p.description, `${t.name}.${k} has a description`);
 });
 
 test('input validation: addresses, checksums, hashes, sizes', async () => {

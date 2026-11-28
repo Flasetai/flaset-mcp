@@ -2,7 +2,7 @@
   "name": "flaset-mcp",
   "version": "0.1.0",
   "private": true,
-  "description": "Flaset Flash Agent as an MCP server: read-only tools for Flash Deals on Robinhood Chain, for any AI assistant.",
+  "description": "An MCP server with read-only tools for Flash Deals on Robinhood Chain and for searching the Flaset docs.",
   "license": "MIT",
   "author": "Flaset",
   "homepage": "https://flaset.ai/mcp",
@@ -10,10 +10,22 @@
     "type": "git",
     "url": "git+https://github.com/Flasetai/flaset-mcp.git"
   },
-  "keywords": ["flaset", "mcp", "model-context-protocol", "flash-deals", "flash-agent", "viem", "cloudflare-workers"],
+  "keywords": [
+    "flaset",
+    "mcp",
+    "model-context-protocol",
+    "flash-deals",
+    "flash-agent",
+    "viem",
+    "cloudflare-workers"
+  ],
   "type": "module",
-  "engines": { "node": ">=22.18" },
-  "bin": { "flaset-mcp": "./dist/flaset-mcp-stdio.mjs" },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "flaset-mcp": "./dist/flaset-mcp-stdio.mjs"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node scripts/build.mjs && node --test test/mcp.test.mjs",

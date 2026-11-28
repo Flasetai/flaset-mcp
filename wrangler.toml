@@ -11,7 +11,7 @@ preview_urls = false
 
 [vars]
 MCP_ENABLED = "1"
-# MCP_REPO_URL = "https://github.com/<you>/flaset-mcp"
+MCP_REPO_URL = "https://github.com/Flasetai/flaset-mcp"
 
 # Optional secret: a Robinhood Chain RPC with its own key, used first (wrangler secret put MCP_RPC_URL).
 # Without it, list_vestings may be refused from the Worker: the public RPC rate-limits shared cloud addresses.
