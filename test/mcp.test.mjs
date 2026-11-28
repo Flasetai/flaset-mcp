@@ -127,6 +127,31 @@ test('draft link: the Deal form\'s own fields only, on the app\'s own origin, ne
   for (const k of Object.keys(back.f)) assert.ok(m.PREFILL_KEYS['/deal/new'].includes(k));
 });
 
+test('draft_deal: the token is always in the link, by its contract, listed or pasted', async () => {
+  const PONS = '0x39dBED3a2bd333467115dE45665cC57F813C4571';
+  const WETH = '0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73';
+  const tokens = { [PONS.toLowerCase()]: { symbol: 'PONS', decimals: 18 }, [WETH.toLowerCase()]: { symbol: 'WETH', decimals: 18 } };
+  const client = {
+    getCode: async ({ address }) => (tokens[address.toLowerCase()] ? '0x6080' : '0x'),
+    readContract: async ({ address, functionName }) => { const t = tokens[address.toLowerCase()]; if (!t || !(functionName in t)) throw new Error('reverted'); return t[functionName]; },
+  };
+  const input = { sellAmount: '250000', priceAmount: '1200', payToken: 'USDG', buyerMode: 'anyone', vestingPercent: 0 };
+  const pons = await m.draftDeal(m.ROBINHOOD, client, { token: PONS, ...input });
+  assert.equal(pons.ok, true, pons.summary);
+  assert.equal(pons.data.tokenInLink, true);
+  assert.equal(pons.data.tokenListed, false);
+  assert.equal(pons.data.formFields.asset, PONS);
+  const f = JSON.parse(Buffer.from(pons.data.openInApp.split('#draft=')[1], 'base64url').toString()).f;
+  assert.equal(f.asset, PONS);
+  assert.equal(f.assetAmount, '250000');
+  assert.match(pons.summary, new RegExp(`check that Token is PONS at ${PONS}`));
+  const weth = await m.draftDeal(m.ROBINHOOD, client, { token: WETH, ...input, sellAmount: '2', priceAmount: '6000' });
+  assert.equal(weth.ok, true, weth.summary);
+  assert.equal(JSON.parse(Buffer.from(weth.data.openInApp.split('#draft=')[1], 'base64url').toString()).f.asset, WETH);
+  assert.equal(weth.data.tokenListed, true);
+  assert.doesNotMatch(weth.summary, /check that Token/);
+});
+
 test('Worker: landing, CORS preflight, methods, content type, size, batch, switch', async () => {
   const env = {};
   const at = (path, init) => m.handle(new Request(`https://flaset-mcp.example${path}`, init), env);

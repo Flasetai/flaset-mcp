@@ -134,8 +134,9 @@ export async function draftDeal(chain: ChainConfig, client: PublicClient, input:
     const plan = r.plan as DealPlan;
     const fields = dealForm(plan);
     const listed = chain.listed.some((x) => x.roles.includes('dealAsset') && x.address.toLowerCase() === plan.asset.address.toLowerCase());
-    if (!listed)
-        delete fields.asset;
+    // the token always goes in the link, by its contract: a listed one as the list has it, any other as read here. The app sets
+    // it first (a pasted one through its own token read) and only then the amounts; a link without it fills nothing
+    fields.asset = plan.asset.address;
     const link = draftLink(fields);
     const check = seller ? await checkPlan(plan, reader(client)) : null;
     const vest = plan.terms.vestingBps > 0 ? `${plan.terms.vestingBps / 100}% vests (${shapeName[plan.shape]})` : 'No vesting';
@@ -147,7 +148,7 @@ export async function draftDeal(chain: ChainConfig, client: PublicClient, input:
         `Who can buy: ${who}`,
         `Vesting: ${vest}`,
         `Link open: ${plan.linkHours === null ? 'until it settles or is cancelled' : `${plan.linkHours} hours`}`,
-        ...(listed ? [] : [`In the form, paste the token contract ${plan.asset.address} in Token: the app reads it and shows its warnings itself.`]),
+        ...(listed ? [] : [`In the form, check that Token is ${plan.asset.symbol} at ${plan.asset.address}: the app reads the contract and shows its warnings itself. If Token is empty, paste that contract there.`]),
         ...(check ? check.checks.filter((x) => !x.ok).map((x) => `Not OK yet: ${x.text}`) : ['No seller wallet given, so the balance and approval checks were skipped. The app does them before you sign.']),
         `Open the filled-in form: ${link}`,
         'Compare every address in the form with the one you meant before you sign.',
@@ -163,7 +164,8 @@ export async function draftDeal(chain: ChainConfig, client: PublicClient, input:
             token: plan.asset,
             payToken: plan.pay,
             formFields: fields,
-            tokenInLink: listed,
+            tokenInLink: true,
+            tokenListed: listed,
             ...(check ? { check: checkOut(check) } : { check: null }),
             openInApp: link,
             signed: false,
