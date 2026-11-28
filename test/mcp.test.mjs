@@ -120,7 +120,7 @@ test('logos: only image hosts are handed on; ipfs goes through the one gateway',
 
 test('draft link: the Deal form\'s own fields only, on the app\'s own origin, never signed', () => {
   const link = m.draftLink({ assetAmount: '1000', payAmount: '50', payToken: '0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168', mode: 'anyone', seller: '0xdead', nonce: '1', signature: '0x00' });
-  assert.match(link, /^https:\/\/flaset\.ai\/app\/deal\/new#draft=[A-Za-z0-9_-]+$/);
+  assert.match(link, /^https:\/\/flaset\.ai\/app\/deal#draft=[A-Za-z0-9_-]+$/);
   const back = JSON.parse(Buffer.from(link.split('#draft=')[1], 'base64url').toString());
   assert.equal(back.v, 1);
   assert.deepEqual(Object.keys(back.f).sort(), ['assetAmount', 'mode', 'payAmount', 'payToken']);

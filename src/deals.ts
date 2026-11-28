@@ -103,7 +103,7 @@ export function draftLink(fields: Record<string, string>): string {
             f[k] = v;
     const json = JSON.stringify({ v: 1, f });
     const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    return `${appUrl('/deal/new')}#draft=${b64}`;
+    return `${appUrl('/deal')}#draft=${b64}`;
 }
 export async function draftDeal(chain: ChainConfig, client: PublicClient, input: DraftInput): Promise<ToolAnswer> {
     const { token, seller, buyer, whitelist, ...rest } = input;
