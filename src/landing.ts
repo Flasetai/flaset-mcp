@@ -81,7 +81,7 @@ ${SITE_HEADER}
 <section class="sec" aria-labelledby="add">
 <h2 id="add">Add it</h2>
 <div class="sec-body">
-<div class="url"><code id="c-url">${url}</code><p class="hint">Streamable HTTP, no sign-in.</p>${copy('c-url', 'the server URL', true)}</div>
+<div class="url"><code id="c-url">${url}</code>${copy('c-url', 'the server URL', true)}</div>
 <div class="ways">
 <div class="ways-col">
 ${way({ name: 'Claude Code', code: ['c-claude-code', 'the Claude Code command', `claude mcp add --transport http flaset ${url}`] })}
@@ -107,7 +107,6 @@ ${way({ name: 'ChatGPT', text: 'Settings → Connectors → Advanced → Develop
 <dl class="tools">
 ${TOOLS.map(([n, d]) => `<div><dt><code>${n}</code></dt><dd>${esc(d)}</dd></div>`).join('\n')}
 </dl>
-<p class="hint">Flash Deals run on Robinhood Chain today, with more networks to come.</p>
 </div>
 </section>
 
