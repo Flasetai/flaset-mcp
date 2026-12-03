@@ -2,7 +2,7 @@
 
 ## What it is
 
-The Flaset MCP server gives AI assistants read-only tools for Flash Deals and the Flaset docs. A Flash Deal exchanges tokens for a fixed price in one transaction. A deal can include vesting. Flash Deals runs on Robinhood Chain today. More networks will follow.
+The Flaset MCP server gives AI assistants read-only tools for Flash Deals and the Flaset docs. A Flash Deal exchanges tokens for a fixed price in one transaction. A deal can include vesting. Flash Deals runs on Robinhood Chain, Base, BNB Chain, Ethereum and Elysium. Its on-chain tools read Robinhood Chain.
 
 ## Add it
 
